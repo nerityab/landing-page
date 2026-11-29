@@ -1,3 +1,7 @@
 .DS_Store
 *.log
 .vscode/
+
+# tasteskill working files and screenshots
+.taste-skill/
+shots/

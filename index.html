@@ -1,248 +1,625 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neritya — BFSI pipeline for B2B SaaS</title>
-  <meta name="description" content="Neritya builds GTM pipelines for B2B SaaS companies selling to banks, insurers, NBFCs and fintechs. 15 qualified meetings with BFSI decision-makers in 60 days, guaranteed.">
-  <meta property="og:title" content="Neritya — BFSI pipeline for B2B SaaS">
-  <meta property="og:description" content="We turn your BFSI ICP into qualified meetings in your calendar. 15 Director+ meetings in 60 days, guaranteed.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#FAFAF7">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nortereach: outbound for fintech APIs selling to lenders</title>
+<meta name="description" content="Nortereach books 15 qualified meetings in 90 days with Director+ buyers at NBFCs, fintechs and digital lenders for API and infrastructure SaaS.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nortereach: outbound for fintech APIs selling to lenders">
+<meta property="og:description" content="15 qualified meetings with NBFC, fintech and digital-lender buyers in 90 days, guaranteed.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
+<meta name="theme-color" content="#f7f8f3">
+<!-- <link rel="canonical" href="https://[the Nortereach domain]/"> : add once the domain is settled -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f8f3; --p-surface: #eceee5; --p-ink: #0f1a10; --p-muted: #5d665d;
+  --p-accent: #c6f432; --p-accent-ink: #111111; --p-action: #0f1a10; --p-action-ink: #f7f8f3;
+  --p-inv-bg: #0f1a10; --p-inv-surface: #1c271d; --p-inv-ink: #f7f8f3; --p-inv-muted: #959b93;
+  --p-inv-accent: #c6f432; --p-inv-accent-ink: #111111; --p-inv-action: #c6f432; --p-inv-action-ink: #111111;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
+}
+</style>
+<script>
+  /* a reload starts at the top of the page, even after a jump to a section (#book, #faq...) */
+  (() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'reload') {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      const top = () => scrollTo(0, 0);
+      top(); addEventListener('DOMContentLoaded', top); addEventListener('load', top);
+    }
+  })();
+</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* the fit lists: one tick or cross per line, in the ink */
+  .fitlist { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+  .fitlist li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+  .fitlist li::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--p-accent) center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.4 2.8 2.8 6.2-6.4' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .fitlist--no li::before { background-color: var(--surface); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 4.5 7 7m0-7-7 7' fill='none' stroke='%230f1a10' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  #fit .card { gap: var(--s-6); }
+  /* hero: the category in an oval pill, centred over the headline */
+  .hero-pill { display: flex; justify-content: center; margin: 0 0 var(--s-6); }
+  .hero-pill span { display: inline-block; padding: var(--s-2) var(--s-5); border: 1.5px solid var(--ink); border-radius: 999px; background: color-mix(in oklab, var(--p-accent) 85%, #fff); box-shadow: 0 1px 0 rgba(15,26,16,.25), 0 10px 24px -8px rgba(15,26,16,.45); font-size: var(--t-small); font-weight: 500; color: var(--ink); text-align: center; }
+  .hero-pill span { position: relative; overflow: hidden; isolation: isolate; cursor: default; transition: box-shadow 300ms ease, background-color 300ms ease; }
+  .hero-pill span::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform 700ms cubic-bezier(.16,1,.3,1); }
+  .hero-pill span:hover::before { transform: translateX(120%); }
+  .hero-pill span:hover { background: color-mix(in oklab, var(--p-accent) 75%, #fff); box-shadow: 0 1px 0 rgba(15,26,16,.25), 0 16px 32px -10px rgba(15,26,16,.55); }
+  @media (prefers-reduced-motion: reduce) { .hero-pill span::before { display: none; } }
+  /* why it works: a heading people see first, the statement set large */
+  .why__h { font-size: var(--t-h2); line-height: 1.1; margin-bottom: var(--s-7); }
+  .why__h::after { content: ""; display: block; width: 96px; height: 8px; margin-top: var(--s-4); border-radius: 4px; background: var(--p-accent); }
+  #why strong .mo-w.is-on, #why strong .mo-w { color: var(--ink) !important; }
+  #why .mo-wh__text strong { color: var(--ink); font-weight: inherit; text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: .14em; text-underline-offset: .12em; }
+  #why .mo-wh__text { font-size: clamp(30px, 3.7vw, 54px); line-height: 1.12; max-width: 26ch; letter-spacing: var(--display-tracking-xl); }
+  /* the guarantee: three large figures across the wrap, the terms and what is included under them */
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: var(--s-8) 0 0; }
+  .figs > div { display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+  .figs dt { font: var(--display-weight) clamp(72px, min(9vw, 15svh), 144px)/0.9 var(--font-display); letter-spacing: var(--display-tracking-xl); font-stretch: var(--display-stretch, 100%); }
+  .figs dd { margin: 0; font-size: var(--t-lead); line-height: 1.4; max-width: 24ch; }
+  .offer__foot { margin-top: var(--s-8); }
+  /* every section below the hero grows with its content (open FAQ answers, short screens), never cutting it */
+  main > section:not(.hero) { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+  @media (max-width: 639px) { main > section:not(.hero) { min-height: calc(var(--hm, 1) * 100lvh); } }
+  .incl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--gutter); margin: 0; padding: 0; list-style: none; }
+  .incl li { position: relative; padding-left: var(--s-5); font-weight: 500; }
+  .incl li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  /* FAQ: each question opens its answer */
+  .acc { display: grid; border-top: 1px solid var(--line); }
+  .acc__item { border-bottom: 1px solid var(--line); }
+  .acc__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 44px; padding: var(--s-5) 0; cursor: pointer; list-style: none; }
+  .acc__item summary::-webkit-details-marker { display: none; }
+  .acc__item summary h3 { font: 500 var(--t-lead)/1.35 var(--font-text); letter-spacing: 0; }
+  .acc__icon { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--p-accent); }
+  .acc__icon::before, .acc__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--p-accent-ink); transform: translate(-50%, -50%); transition: transform 200ms ease; }
+  .acc__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .acc__item[open] .acc__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .acc__item summary:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .acc__icon::before, .acc__icon::after { transition: none; } }
+  @media (max-width: 1023px) { .figs dd { font-size: var(--t-body); } }
+  @media (max-width: 639px) { .figs { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } .incl { grid-template-columns: minmax(0, 1fr); } .hero-pill { justify-content: flex-start; } }
+  /* ---- motion (the client asked for it): scroll reveals both ways, button sweep and glow, smooth dropdowns ---- */
+  html.sr-on .sr { opacity: 0; transform: translateY(32px); filter: blur(4.2px);
+    transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 900ms cubic-bezier(.16,1,.3,1), filter 700ms ease;
+    transition-delay: calc(var(--i, 0) * 80ms); will-change: opacity, transform; }
+  html.sr-on .sr.sr-above { transform: translateY(-32px); }
+  html.sr-on .sr.is-in { opacity: 1; transform: none; filter: none; }
+  .btn::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform 700ms cubic-bezier(.16,1,.3,1); }
+  .btn { overflow: hidden; isolation: isolate; }
+  .btn:hover::before, .btn:focus-visible::before { transform: translateX(120%); }
+  .btn--primary:hover { box-shadow: 0 10px 28px -10px color-mix(in oklab, var(--action) 70%, transparent); }
+  .ground-brand .btn--primary:hover, #vsl .btn--primary:hover { box-shadow: 0 10px 28px -8px rgba(15,26,16,.55); }
+  .btn--primary:active { box-shadow: 0 4px 12px -6px color-mix(in oklab, var(--action) 70%, transparent); }
+  .acc__item > .acc__body { overflow: hidden; }
+  .acc__item > .acc__body > p { padding: 0 var(--s-8) var(--s-5) 0; max-width: 60ch; }
+  .acc__item summary .acc__icon { transition: transform 300ms cubic-bezier(.16,1,.3,1), background-color 200ms ease; }
+  .acc__item[open] summary .acc__icon { transform: rotate(180deg); }
+  .acc__item summary:hover .acc__icon { transform: scale(1.12); }
+  .acc__item[open] summary:hover .acc__icon { transform: rotate(180deg) scale(1.12); }
+  @media (prefers-reduced-motion: reduce) {
+    html.sr-on .sr { opacity: 1; transform: none; filter: none; transition: none; }
+    .btn::before { display: none; }
+    .acc__item summary .acc__icon { transition: none; }
+  }
+  /* process: the section holds still while its four tiles come in one by one (from 640px wide) */
+  @media (min-width: 640px) {
+    html.pin-on main > #how { height: 340svh; min-height: 0; padding: 0; }
+    html.pin-on main > #how > .how__stage { position: sticky; top: 0; height: 100svh !important; max-height: 100svh; padding-top: var(--padt); padding-bottom: var(--padb); }
+    html.pin-on #how .steps4 > li { opacity: 0; transform: translateY(40px) scale(.97); filter: blur(4.2px);
+      transition: opacity 600ms cubic-bezier(.2,.7,.2,1), transform 800ms cubic-bezier(.16,1,.3,1), filter 600ms ease; }
+    html.pin-on #how .steps4 > li.is-in { opacity: 1; transform: none; filter: none; }
+    html.pin-on #how .steps4 > li .n { transition: color 400ms ease; }
+    html.pin-on #how .steps4 > li.is-current .n { color: var(--ink); text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 6px; text-underline-offset: 8px; }
+  }
+  /* the header scrolls away with the page; only the booking button stays */
+  /* past the hero the header cascades away on the way down and back on the way up: items one by one, then the bar */
+  header.nav { position: fixed; transition: transform 460ms cubic-bezier(.7,0,.2,1) 0ms; }
+  header.nav.is-hidden { transform: translateY(-101%); transition-delay: 300ms; pointer-events: none; }
+  header.nav .c-item { transition: transform 420ms cubic-bezier(.16,1,.3,1), opacity 320ms ease; transition-delay: calc(160ms + var(--k, 0) * 60ms); }
+  header.nav.is-hidden .c-item { transform: translateY(-160%); opacity: 0; transition-timing-function: cubic-bezier(.7,0,.2,1), ease; transition-delay: calc(var(--k, 0) * 60ms); }
+  @media (prefers-reduced-motion: reduce) { header.nav, header.nav .c-item { transition: none !important; } }
+  .nav__cta { visibility: hidden; }  /* keeps its place in the bar so the name stays centred */
+  html .btn.float-cta { background: var(--p-accent); color: var(--p-accent-ink); border: 1.5px solid var(--p-ink); }
+  html .btn.float-cta:hover { background: color-mix(in oklab, var(--p-accent) 88%, #fff); }
+  html .btn.float-cta { position: fixed; z-index: 60; top: calc((var(--nav) - var(--btn-h)) / 2); right: max(var(--gut), (100vw - 1280px) / 2);
+    height: var(--btn-h); padding-inline: var(--s-5); font-size: 15px; box-shadow: 0 8px 24px -10px rgba(15,26,16,.55); }
+  @media (max-width: 639px) {
+    html .btn.float-cta { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: var(--gut); right: var(--gut); justify-content: center; height: 48px; font-size: var(--t-body); }
+    footer.closing { padding-bottom: calc(var(--padb) + 72px); }
+  }
+  /* copy-led rows: a large claim and the line under it, closed by the hairline */
+  .claims { display: grid; margin: 0; padding: 0; list-style: none; }
+  .claims > li { padding-block: var(--s-6); border-bottom: 1px solid var(--line); }
+  .claims > li:first-child { padding-top: 0; }
+  .claims .claim { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: -0.02em; font-stretch: var(--display-stretch, 100%); color: var(--ink); }
+  .claims p:not(.claim) { font-size: var(--t-lead); line-height: 1.5; max-width: 52ch; }
+  .steps4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+  .steps4 > li { display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-5); border-top: 2px solid var(--ink); }
+  .steps4 .n { font: var(--display-weight) var(--t-stat)/1 var(--font-display); }
+  .steps4 { margin-top: var(--s-8); }
+  .steps4 h3 { font: 500 var(--t-lead)/1.3 var(--font-text); }
+  .steps4 p { font-size: var(--t-lead); line-height: 1.5; }
+  .reach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: var(--s-7) 0 0; }
+  .reach dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+  .reach dd { margin: var(--s-1) 0 0; font-size: var(--t-lead); }
+  @media (max-width: 1023px) { .steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); } }
+  @media (max-width: 639px) { .steps4, .reach { grid-template-columns: minmax(0, 1fr); } .reach { gap: var(--s-4); } }
+  /* the calendar stands on the page at its own height; the section grows with it */
+  main > #book { height: auto; min-height: 100svh; }
+  .book__cal { position: relative; }
+  #cal-inline { width: 100%; min-height: 100%; }
+  #cal-inline > a { display: block; padding: var(--s-6); }
+  .vsl__frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - 300px); margin-inline: auto; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); display: grid; place-items: center; }
+  .vsl__frame :is(iframe, video) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vsl__wait { display: grid; justify-items: center; gap: var(--s-5); text-align: center; padding: var(--s-6); }
+  .vsl-dialog { width: min(520px, calc(100% - 32px)); padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); }
+  .vsl-dialog::backdrop { background: color-mix(in oklab, var(--p-ink) 55%, transparent); }
+  .vsl-dialog__form { position: relative; display: grid; gap: var(--s-5); padding: var(--s-7); }
+  .vsl-dialog__form h2 { font-size: var(--t-h3); line-height: 1.15; padding-right: var(--s-7); }
+  .vsl-dialog__close { position: absolute; top: var(--s-4); right: var(--s-4); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink); cursor: pointer; }
+  .vsl-dialog__close:hover { background: var(--surface); }
+  @media (max-width: 639px) { .vsl-dialog__form { padding: var(--s-5); } main > #book { min-height: 100lvh; } }
+  @media (max-width: 639px) {
+    #fit, #how { --hm: 2; }
+    footer.closing { height: auto; min-height: 100lvh; }
+    .hero--word .hero__facts--col > div:nth-child(n+3) { display: none; }
+    .steps4 { row-gap: var(--s-8); }
+    .steps4 > li { padding-block: var(--s-6) var(--s-7); gap: var(--s-4); }
+  }
+  @media (max-width: 399px) { .nav__actions { display: none; } .nav--split .nav__logo { font-size: 20px; } }
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+<!-- type: service (outbound agency for fintech API and infrastructure SaaS, site-kind other)
+     deal: hero word (the client asked for the offer set across the page, copy before graphics) on .ground-brand,
+           palette: the client's own colours through start.mjs brand (acid green #c6f432 on a pale ground, forest ink),
+           type bricolage (asked by the client in place of the dealt newsreader), nav nav-split, close close-type (close-word re-dealt: the client found the big name broke the footer),
+           footer footer-columns, rhythm surface-pairs, buttons arrow, mark dots
+     moments: word-highlight in #why (picture-develops re-dealt: it needs a photograph and the page has none) -->
 
-  <!-- 0 · STICKY TOP BAR: persistent CTA, no exit links -->
-  <header class="topbar">
-    <div class="wrap topbar__inner">
-      <a href="#top" class="logo">neritya<span class="cursor">_</span></a>
-      <a href="#book" class="btn btn--sm" data-cta="topbar">Book a call →</a>
+<header class="nav nav--split nav--tone">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Nortereach</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#fit">Fit</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">Process</a></div>
+      <div class="nav__item"><a class="nav__link" href="#offer">Guarantee</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary nav__cta" href="#book" data-cta="nav" tabindex="-1" aria-hidden="true">Book a GTM call</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <main id="main">
+<!-- the one action that follows the scroll: top-right on desktop and tablet, along the foot on a phone -->
+<a class="btn btn--primary float-cta" href="#book" data-cta="float">Book a GTM call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
 
-    <!-- 1 · HERO: value prop + primary CTA + offer proof -->
-    <section class="hero" id="top">
-      <div class="wrap">
-        <p class="label">// GTM for SaaS that sells into BFSI</p>
-        <h1 class="hero__title">Your BFSI buyers, <span class="accent">booked into your calendar.</span></h1>
-        <p class="hero__sub">We build GTM pipelines for B2B SaaS companies that sell to banks, insurers, NBFCs and fintechs, and turn your ICP into qualified meetings with the people who sign.</p>
-        <div class="hero__ctas">
-          <a href="#book" class="btn" data-cta="hero">Book a free GTM call →</a>
-          <a href="#guarantee" class="link" data-cta="hero-secondary">See the guarantee ↓</a>
+<main id="top">
+  <section class="hero hero--word ground-brand" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <p class="hero-pill"><span>Outbound for fintech API and infrastructure SaaS</span></p>
+      <h1 id="hero-h">15 lender meetings. 90 days.</h1>
+      <div class="grid hero__foot">
+        <div class="span-6">
+          <p class="hero__lead">We book Director+ buyers at NBFCs, fintechs and digital lenders into your calendar. Short of 15 by day 90, we keep going at no cost.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#book" data-cta="hero">Book a GTM call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-vsl-open aria-haspopup="dialog" aria-controls="vsl-dialog" data-cta="hero-vsl">Learn how it works</button></div>
         </div>
-        <ul class="proof">
-          <li><strong>15</strong> qualified meetings</li>
-          <li><strong>60</strong> days from launch</li>
-          <li><strong>Director+</strong> decision-makers only</li>
-        </ul>
+        <dl class="hero__facts hero__facts--col span-6 start-7">
+          <div><dt>Who we reach</dt><dd>NBFCs, fintechs, digital lenders</dd></div>
+          <div><dt>Buyer level</dt><dd>Director and above</dd></div>
+          <div><dt>Channel</dt><dd>Cold email</dd></div>
+          <div><dt>If we miss</dt><dd>We keep going at no cost</dd></div>
+        </dl>
       </div>
-    </section>
+    </div></div>
+  </section>
 
-    <!-- 2 · TARGET SEGMENTS: relevance / specialisation -->
-    <section class="logos" aria-label="Who we reach">
-      <div class="wrap">
-        <p class="label label--center">we book meetings with decision-makers at</p>
-        <ul class="logos__row">
-          <li>Banks</li><li>Insurers</li><li>NBFCs</li><li>Lenders</li><li>Fintechs</li><li>Wealth &amp; AMCs</li><li>Payments</li>
-        </ul>
+  <!-- VSL: hidden until the visitor leaves an email in the "Learn how it works" popup. The client's video goes in
+       VSL_SRC in the script at the foot of the page (a YouTube, Loom or Vimeo embed link, or an .mp4 file). -->
+  <section class="section ground-inverse" id="vsl" aria-labelledby="vsl-h" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="vsl-h">How Nortereach books 15 lender meetings in 90 days</h2>
       </div>
-    </section>
-
-    <!-- 3 · PROBLEM / AGITATION: visitor self-identifies -->
-    <section class="section reveal" id="problem">
-      <div class="wrap">
-        <p class="label">[01] the problem</p>
-        <h2>Selling into BFSI is a different game.</h2>
-        <p class="lead">If you build for financial services, this probably sounds familiar:</p>
-        <ul class="pains">
-          <li><span class="x">✕</span> "Our cold emails to banks go straight to spam or get ignored by procurement."</li>
-          <li><span class="x">✕</span> "We get meetings, but with analysts who can't buy. Never with the Head of Risk or the CTO."</li>
-          <li><span class="x">✕</span> "Generic SaaS agencies don't understand compliance, so their messaging sounds naïve to our buyers."</li>
-          <li><span class="x">✕</span> "Founder-led sales and warm intros got us our first logos. Now the network has run dry."</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 4 · COST OF INACTION: loss aversion -->
-    <section class="section section--tight reveal">
-      <div class="wrap">
-        <p class="label">[02] why waiting costs more here</p>
-        <div class="stats">
-          <div class="stat"><span class="stat__num accent">Long cycles</span><span class="stat__txt">BFSI deals take quarters, not weeks. Every month you don't fill the top of the funnel pushes revenue a full cycle out.</span></div>
-          <div class="stat"><span class="stat__num accent">Committees</span><span class="stat__txt">Risk, compliance, IT and the business all weigh in. Miss one stakeholder and the deal stalls.</span></div>
-          <div class="stat"><span class="stat__num accent">Trust</span><span class="stat__txt">Financial institutions buy from vendors who sound like they get it. You rarely get a second first impression.</span></div>
-        </div>
-        <p class="bridge">There's a better way to break in ↓</p>
-      </div>
-    </section>
-
-    <!-- 5 · SOLUTION: three pillars -->
-    <section class="section reveal" id="solution">
-      <div class="wrap">
-        <p class="label">[03] the solution</p>
-        <h2>A BFSI-only pipeline engine, done for you.</h2>
-        <div class="grid3">
-          <article class="card">
-            <p class="card__k">01 / Target</p>
-            <h3>Account &amp; buyer mapping</h3>
-            <p>We map your ICP to real institutions, then find the Director+ owners of the problem you solve, across risk, ops, IT and the business.</p>
-          </article>
-          <article class="card">
-            <p class="card__k">02 / Message</p>
-            <h3>Messaging that speaks BFSI</h3>
-            <p>Compliance-aware, outcome-led copy that talks about the regulatory, risk and cost pressures your buyers actually face.</p>
-          </article>
-          <article class="card">
-            <p class="card__k">03 / Book</p>
-            <h3>Multichannel outbound</h3>
-            <p>Email and LinkedIn sequences on infrastructure built for deliverability. Replies are handled until the meeting is in your calendar.</p>
-          </article>
+      <div class="vsl__frame" id="vsl-frame" data-visual>
+        <div class="vsl__wait">
+          <p class="t-lead">The walkthrough video is coming soon. Until then, we take you through it live on a call.</p>
+          <p><a class="btn btn--primary" href="#book">Book a GTM call</a></p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 6 · PROCESS: reduce perceived effort/risk -->
-    <section class="section reveal" id="process">
-      <div class="wrap">
-        <p class="label">[04] how it works</p>
-        <h2>From kickoff to meetings in four steps.</h2>
-        <ol class="steps">
-          <li><span class="steps__n">01</span><div><h3>Discover</h3><p>Deep dive into your product, best-fit customers and target institutions. You approve the ICP.</p></div></li>
-          <li><span class="steps__n">02</span><div><h3>Build</h3><p>Account lists, decision-maker contacts, messaging and sending infrastructure, ready for your sign-off.</p></div></li>
-          <li><span class="steps__n">03</span><div><h3>Launch</h3><p>Campaigns go live. The 60-day guarantee clock starts here.</p></div></li>
-          <li><span class="steps__n">04</span><div><h3>Book &amp; optimise</h3><p>Qualified meetings land in your calendar. We test, refine and report every week.</p></div></li>
-        </ol>
-        <a href="#book" class="btn btn--ghost" data-cta="process">Start with step 01 →</a>
+  <section class="section" id="problem" aria-labelledby="problem-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="problem-h">Why outbound to lenders stalls for API companies</h2>
       </div>
-    </section>
+      <ul class="claims">
+        <li class="grid"><p class="claim span-5">Your email reaches the wrong desk</p><p class="span-6 start-7">Procurement and shared inboxes read it. The head of credit or the CTO who owns the problem never does.</p></li>
+        <li class="grid"><p class="claim span-5">Your copy sells endpoints</p><p class="span-6 start-7">Lenders buy on approval rates, risk and time to go live. A feature list doesn’t get a reply.</p></li>
+        <li class="grid"><p class="claim span-5">Your warm intros have run out</p><p class="span-6 start-7">Founder networks win the first few NBFC logos. The next fifty need outreach that runs every week.</p></li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- 7 · QUALIFICATION: for / not for -->
-    <section class="section reveal" id="fit">
-      <div class="wrap">
-        <p class="label">[05] is this for you?</p>
-        <div class="grid2 fit">
-          <div>
-            <h3>✓ A great fit if you…</h3>
-            <ul>
-              <li>are a B2B SaaS company with a product built for BFSI</li>
-              <li>have a clear buyer (risk, compliance, ops, IT, lending, claims…)</li>
-              <li>have closed at least a few customers and know why they bought</li>
-              <li>can run sales calls with senior financial-services buyers</li>
-            </ul>
-          </div>
-          <div class="fit__no">
-            <h3>✕ Not a fit if you…</h3>
-            <ul>
-              <li>don't sell to financial services</li>
-              <li>are pre-product or still validating the idea</li>
-              <li>want high-volume, low-quality leads</li>
-              <li>can't take meetings within a few days of booking</li>
-            </ul>
-          </div>
-        </div>
+  <section class="section" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fit-h">Who Nortereach works with. <span class="muted">And who should look elsewhere.</span></h2>
       </div>
-    </section>
-
-    <!-- 8 · OFFER STACK: what's included -->
-    <section class="section reveal" id="offer">
-      <div class="wrap">
-        <p class="label">[06] the offer</p>
-        <h2>The BFSI Pipeline Program</h2>
-        <div class="offer">
-          <ul class="offer__list">
-            <li><span>ICP &amp; target-institution mapping</span></li>
-            <li><span>Director+ decision-maker sourcing &amp; verification</span></li>
-            <li><span>BFSI-specific messaging &amp; sequences</span></li>
-            <li><span>Sending infrastructure &amp; deliverability setup</span></li>
-            <li><span>Email + LinkedIn campaign management</span></li>
-            <li><span>Reply handling &amp; meeting booking</span></li>
-            <li><span>Weekly reporting &amp; optimisation</span></li>
+      <div class="grid">
+        <article class="card span-6 m-nolift">
+          <h3>A fit if you</h3>
+          <ul class="fitlist">
+            <li>Are a B2B SaaS company with a product built for BFSI</li>
+            <li>Have a clear buyer (risk, compliance, ops, IT, lending, claims…)</li>
+            <li>Have closed at least a few customers and know why they bought</li>
+            <li>Can run sales calls with senior financial-services buyers</li>
           </ul>
-          <div class="offer__price">
-            <p class="offer__from"><span class="accent">15</span> meetings</p>
-            <p class="muted">in 60 days, guaranteed</p>
-            <a href="#book" class="btn" data-cta="offer">Check if we're a fit →</a>
-          </div>
-        </div>
+        </article>
+        <article class="card span-6 m-nolift">
+          <h3>Not a fit if you</h3>
+          <ul class="fitlist fitlist--no">
+            <li>Sell mainly to large banks and insurers on year-long cycles</li>
+            <li>Are pre-product or still testing the idea</li>
+            <li>Want a high volume of leads over a few right meetings</li>
+            <li>Have nobody free to take the meetings</li>
+          </ul>
+        </article>
       </div>
-    </section>
-
-    <!-- 9 · RISK REVERSAL -->
-    <section class="section section--tight reveal" id="guarantee">
-      <div class="wrap">
-        <div class="guarantee">
-          <p class="label">[07] the guarantee</p>
-          <p class="guarantee__txt">We guarantee <strong>15 qualified sales meetings</strong> with decision-makers at your target BFSI accounts within <strong>60 days</strong> of campaign launch. If we fall short, we'll keep running your campaigns <strong class="accent">at no cost</strong> until we hit the number.</p>
-          <p class="guarantee__fine">A qualified meeting means a Director-level or higher prospect from your approved ICP who attends the call.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10 · FAQ: objection killers -->
-    <section class="section reveal" id="faq">
-      <div class="wrap">
-        <p class="label">[08] faq</p>
-        <h2>Questions, answered.</h2>
-        <div class="faq">
-          <details><summary>What counts as a "qualified meeting"?</summary><p>A Director-level or higher prospect from the ICP you approved, who actually attends the call. No-shows and off-ICP meetings don't count toward the 15.</p></details>
-          <details><summary>What if you don't hit 15 meetings in 60 days?</summary><p>We keep running your campaigns at no extra cost until we do. The risk sits with us, not you.</p></details>
-          <details><summary>Why only BFSI?</summary><p>Financial institutions buy differently: committees, compliance and long cycles. Focusing on one industry means the messaging, data and playbooks are already sharp on day one.</p></details>
-          <details><summary>How much of my time does it take?</summary><p>A kickoff session, sign-off on the ICP and messaging, then a short weekly check-in. Your main job is taking the meetings.</p></details>
-          <details><summary>Will outreach damage my domain or brand?</summary><p>No. We send from separate, properly warmed infrastructure, and every message is reviewed by you before launch.</p></details>
-          <details><summary>What happens on the call?</summary><p>30 minutes. We look at your product, ICP and current pipeline, check whether BFSI outbound fits, and you leave with clear next steps either way.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11 · FINAL CTA + INLINE BOOKING: scarcity, convert on page -->
-    <section class="section final" id="book">
-      <div class="wrap">
-        <p class="label">[09] next step</p>
-        <h2>Let's fill your calendar with BFSI buyers.</h2>
-        <p class="lead">Pick a 30-minute slot. Free, no pitch deck, and you'll leave with a clear plan either way.</p>
-        <p class="urgency"><span class="dot" aria-hidden="true"></span> <span id="urgency-text">Taking 2 new clients this month.</span></p>
-        <div class="booking" id="booking">
-          <div class="booking__placeholder">
-            <p>Loading calendar…</p>
-            <a class="btn" id="booking-fallback" href="https://cal.com/neritya/30min" target="_blank" rel="noopener" data-cta="booking-fallback">Open booking page →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 12 · MINIMAL FOOTER -->
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span>© <span id="year"></span> Neritya</span>
-      <span><a href="mailto:growth@neritya.com">growth@neritya.com</a> · <a href="https://www.linkedin.com/in/neritya-bighot-550668310/" target="_blank" rel="noopener">LinkedIn</a></span>
+      <dl class="reach">
+        <div><dt>Institutions</dt><dd>NBFCs, fintechs and digital lenders</dd></div>
+        <div><dt>Roles</dt><dd>Credit, risk, lending ops, engineering, product</dd></div>
+        <div><dt>Level</dt><dd>Director and above</dd></div>
+      </dl>
     </div>
-  </footer>
+  </section>
 
-  <!-- Sticky mobile CTA -->
-  <div class="mobile-cta" id="mobile-cta" aria-hidden="true">
-    <a href="#book" class="btn btn--block" data-cta="sticky-mobile" tabindex="-1">Book a free GTM call →</a>
+  <section class="section statement" id="why" data-moment="word-highlight" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 id="why-h" class="why__h">Why it works</h2>
+      <p class="mo-wh__text">NBFCs and digital lenders buy fast when <strong>the right person</strong> hears about a problem they already have. We put your product in front of the head of credit, risk or engineering, in their words, and book the call.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h" data-pin-steps>
+    <div class="wrap how__stage">
+      <div class="section-head">
+        <h2 id="how-h">Four steps from kickoff to booked calls. <span class="muted">You approve everything before it goes out.</span></h2>
+      </div>
+      <ol class="steps4">
+        <li><span class="n">01</span><h3>ICP and account map</h3><p>We map your product to the NBFCs, fintechs and lenders that need it, and the roles that sign. You approve the list.</p></li>
+        <li><span class="n">02</span><h3>Contacts and copy</h3><p>Verified Director+ contacts, and messages about approval rates, risk and integration time. You approve every line.</p></li>
+        <li><span class="n">03</span><h3>Launch and the 90-day clock</h3><p>Email campaigns go live from separate, warmed domains, so yours stays clean. Day one of 90 starts here.</p></li>
+        <li><span class="n">04</span><h3>Replies and booked meetings</h3><p>We handle every reply until the call is in your calendar, and report what changed each week.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-brand" id="offer" aria-labelledby="offer-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="offer-h">The 90-day guarantee. <span class="muted">Fifteen meetings, or we keep working for free.</span></h2>
+      </div>
+      <dl class="figs">
+        <div><dt>15</dt><dd>Qualified meetings with Director+ buyers</dd></div>
+        <div><dt>90</dt><dd>Days from launch to hit the number</dd></div>
+        <div><dt>0</dt><dd>Extra cost for every week past day 90 until you have 15</dd></div>
+      </dl>
+      <div class="grid grid--top offer__foot">
+        <p class="span-5 t-lead">A qualified meeting is a Director+ buyer from your approved ICP who attends the call. No-shows don’t count.</p>
+        <ul class="incl span-6 start-7">
+          <li>ICP and target-account mapping</li>
+          <li>Director+ contact sourcing and verification</li>
+          <li>Messaging written for lenders and fintechs</li>
+          <li>Sending infrastructure and deliverability</li>
+          <li>Cold email campaigns</li>
+          <li>Reply handling and meeting booking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-4">
+        <h2 id="faq-h">FAQ</h2>
+        <p>Questions founders ask before they book.</p>
+        <p><a class="link" href="mailto:growth@neritya.com">Email us</a></p>
+      </div>
+      <div class="acc span-6 start-7">
+        <details class="acc__item"><summary><h3>What counts as a qualified meeting?</h3><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__body"><p>A Director+ buyer from your approved ICP who attends the call. No-shows don’t count.</p></div></details>
+        <details class="acc__item"><summary><h3>What if you miss 15 in 90 days?</h3><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__body"><p>We keep running your campaigns at no extra cost until you have 15.</p></div></details>
+        <details class="acc__item"><summary><h3>Which lenders will the meetings be with?</h3><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__body"><p>NBFCs, fintechs and digital lenders: the faster side of finance. Large banks and insurers are not our focus.</p></div></details>
+        <details class="acc__item"><summary><h3>How much founder time do the 90 days take?</h3><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__body"><p>A kickoff, two sign-offs and a short weekly check-in. Your job is taking the meetings.</p></div></details>
+        <details class="acc__item"><summary><h3>Will outreach hurt my email domain?</h3><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__body"><p>No. We send from separate, warmed domains, and you review every message first.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="book-h">Let’s have a chat. <span class="muted">Thirty minutes, free.</span></h2>
+      </div>
+      <div class="book__cal" data-visual>
+        <div id="cal-inline"><a class="link" href="https://cal.com/neritya/30min" target="_blank" rel="noopener">Open the booking calendar</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Get your ICP mapped for free</h2>
+        <p>One free 30-minute call to see if it fits.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#book" data-cta="close">Book a GTM call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <button class="btn btn--secondary" type="button" data-vsl-open aria-haspopup="dialog" aria-controls="vsl-dialog" data-cta="close-vsl">Learn more</button>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Nortereach</a>
+          <p class="footer__lede">Outbound meetings with NBFC, fintech and digital-lender buyers for API and infrastructure SaaS.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Page</h3><ul><li><a href="#fit">Fit</a></li><li><a href="#how">Process</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Offer</h3><ul><li><a href="#offer">Guarantee</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:growth@neritya.com">Email</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Nortereach</span>
+        <div class="socials"></div>
+      </div>
+    </div>
   </div>
+</footer>
 
-  <!-- Exit-intent nudge -->
-  <div class="nudge" id="nudge" role="dialog" aria-labelledby="nudge-title" hidden>
-    <button class="nudge__close" id="nudge-close" aria-label="Close">×</button>
-    <p class="label">// before you go</p>
-    <p id="nudge-title" class="nudge__title">15 Director+ BFSI meetings in 60 days, guaranteed. Grab a 30-min slot to see if you qualify.</p>
-    <a href="#book" class="btn btn--sm" data-cta="exit-intent">Book a call →</a>
-  </div>
 
-  <script src="main.js" defer></script>
+<dialog class="vsl-dialog" id="vsl-dialog" aria-labelledby="vsl-dialog-h">
+  <form class="vsl-dialog__form" id="vsl-form" method="dialog" novalidate>
+    <button class="vsl-dialog__close" type="button" data-vsl-close aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <h2 id="vsl-dialog-h">Where should we send the video to?</h2>
+    <p>A short walkthrough of how we find, reach and book lender buyers for API companies.</p>
+    <div class="field"><label for="vsl-email">Work email</label>
+      <input id="vsl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="vsl-email-err">
+      <p class="field__error" id="vsl-email-err" hidden>Write your work email with an @, like name@company.com.</p></div>
+    <div class="btn-row"><button class="btn btn--primary" type="submit">Send me the video</button></div>
+  </form>
+</dialog>
+
+<script>
+  /* Cal.com's inline embed for the booking section, loaded when the section nears the screen */
+  (() => {
+    const box = document.getElementById('cal-inline');
+    const load = () => {
+      box.replaceChildren();
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "gtm", { origin: "https://cal.com" });
+      Cal.ns.gtm("inline", { elementOrSelector: "#cal-inline", calLink: "neritya/30min", config: { layout: "month_view" } });
+      Cal.ns.gtm("ui", { hideEventTypeDetails: false, layout: "month_view" });
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '800px 0px' });
+    io.observe(box);
+  })();
+</script>
+<script>
+  /* past the hero, the header cascades away as you scroll down and cascades back as soon as you scroll up */
+  (() => {
+    const nav = document.querySelector('header.nav');
+    const hero = document.querySelector('main > .hero');
+    const items = [...nav.querySelectorAll('.nav__links .nav__item, .nav__logo, .nav__toggle')];
+    items.forEach((el, k) => { el.classList.add('c-item'); el.style.setProperty('--k', k); });
+    let last = scrollY, raf = 0;
+    const set = () => {
+      raf = 0;
+      const y = Math.max(0, scrollY), d = y - last;
+      const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - nav.offsetHeight : 0;
+      if (nav.classList.contains('is-open') || y <= heroEnd) nav.classList.remove('is-hidden');  // always there over the hero
+      else if (d > 6) nav.classList.add('is-hidden');
+      else if (d < -6) nav.classList.remove('is-hidden');                                        // any scroll up brings it back
+      if (Math.abs(d) > 6 || y <= heroEnd) last = y;
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
+    set();
+  })();
+</script>
+<script>
+  /* every "Book a GTM call" button: lean toward the pointer on hover, wobble back on a spring */
+  (() => {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const K = 0.16, D = 0.78;  // spring stiffness and damping: low damping overshoots, so it wobbles
+    const wobble = el => {
+      let x = 0, y = 0, vx = 0, vy = 0, tx = 0, ty = 0, raf = 0;
+      const tick = () => {
+        vx = (vx + (tx - x) * K) * D; vy = (vy + (ty - y) * K) * D;
+        x += vx; y += vy;
+        el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${(x * 0.5).toFixed(2)}deg)`;
+        if (Math.abs(vx) + Math.abs(vy) + Math.abs(tx - x) + Math.abs(ty - y) > 0.05) raf = requestAnimationFrame(tick);
+        else { raf = 0; if (!tx && !ty) el.style.transform = ''; }
+      };
+      const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      el.addEventListener('pointermove', e => {
+        if (still.matches) return;
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        tx = Math.max(-10, Math.min(10, dx * 0.25)); ty = Math.max(-6, Math.min(6, dy * 0.35));
+        go();
+      });
+      el.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
+    };
+    document.querySelectorAll('a.btn[href="#book"]:not(.nav__cta)').forEach(wobble);
+  })();
+</script>
+<script>
+  /* FAQ: answers slide open and shut; at most two open, opening a third closes the one opened first */
+  (() => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const opened = [];
+    const ease = 'cubic-bezier(.16,1,.3,1)';
+    const close = d => {
+      const body = d.querySelector('.acc__body');
+      const i = opened.indexOf(d); if (i > -1) opened.splice(i, 1);
+      if (still.matches || !body.animate) { d.open = false; return; }
+      const h = body.offsetHeight;
+      body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: ease })
+          .onfinish = () => { d.open = false; };
+      d.classList.add('is-closing');
+    };
+    const open = d => {
+      d.open = true; d.classList.remove('is-closing');
+      opened.push(d);
+      while (opened.length > 2) close(opened[0]);
+      const body = d.querySelector('.acc__body');
+      if (still.matches || !body.animate) return;
+      const h = body.offsetHeight;
+      body.animate([{ height: '0px', opacity: 0, transform: 'translateY(-6px)' }, { height: h + 'px', opacity: 1, transform: 'none' }], { duration: 420, easing: ease });
+    };
+    document.querySelectorAll('.acc__item').forEach(d => {
+      d.querySelector('summary').addEventListener('click', e => {
+        e.preventDefault();
+        if (d.open && !d.classList.contains('is-closing')) close(d); else open(d);
+      });
+    });
+  })();
+
+  /* process: pin the section and bring the four tiles in as the scroll moves through it */
+  (() => {
+    const sec = document.querySelector('[data-pin-steps]');
+    if (!sec) return;
+    const tiles = [...sec.querySelectorAll('.steps4 > li')];
+    const wide = matchMedia('(min-width: 640px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    const root = document.documentElement;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (!root.classList.contains('pin-on')) return;
+      const r = sec.getBoundingClientRect();
+      const run = sec.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / run));
+      const n = Math.min(tiles.length, Math.floor(p * (tiles.length + 0.6) + 1));  // the first tile shows as the section lands
+      tiles.forEach((t, i) => { t.classList.toggle('is-in', i < n); t.classList.toggle('is-current', i === n - 1); });
+    };
+    const set = () => {
+      const on = wide.matches && !still.matches;
+      root.classList.toggle('pin-on', on);
+      if (!on) tiles.forEach(t => t.classList.remove('is-in', 'is-current'));
+      update();
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', set);
+    wide.addEventListener?.('change', set); still.addEventListener?.('change', set);
+    set();
+  })();
+
+  /* scroll reveals: text and blocks rise in as they enter and fade out as they leave, both ways */
+  (() => {
+    if (!('IntersectionObserver' in window)) return;
+    const sel = [
+      'main > section:not(.hero) .section-head > *', '#problem .claims > li', '#fit .card', '#fit .reach > div',
+      '#why .why__h', ...(matchMedia('(min-width: 640px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : ['#how .steps4 > li']), '#offer .figs > div', '#offer .offer__foot > *',
+      '#faq .span-5 > *', '#faq .acc__item', '#book .book__cal', '#vsl .vsl__frame',
+      'footer.closing .closing__cta > *', 'footer.closing .closing__links .grid > *'
+    ].join(',');
+    const els = [...document.querySelectorAll(sel)];
+    const groups = new Map();
+    els.forEach(el => {
+      const p = el.parentElement; const n = groups.get(p) || 0; groups.set(p, n + 1);
+      el.style.setProperty('--i', Math.min(n, 6)); el.classList.add('sr');
+    });
+    document.documentElement.classList.add('sr-on');
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      const el = en.target;
+      if (en.isIntersecting) { el.classList.add('is-in'); el.classList.remove('sr-above'); }
+      else if (en.boundingClientRect.top > 0) { el.classList.remove('is-in'); }  // left through the bottom: replays on the way down again; what scrolled off the top stays
+    }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+<script>
+  /* the "Learn how it works" popup and the VSL section it opens */
+  (() => {
+    const VSL_SRC = '';        // the client's video: a YouTube/Loom/Vimeo embed URL or an .mp4 path
+    const LEAD_ENDPOINT = '';  // the form service that receives the emails (Formspree, a Google Sheet script...)
+    const dlg = document.getElementById('vsl-dialog');
+    const form = document.getElementById('vsl-form');
+    const input = document.getElementById('vsl-email');
+    const err = document.getElementById('vsl-email-err');
+    const section = document.getElementById('vsl');
+    const frame = document.getElementById('vsl-frame');
+    const KEY = 'nortereach-vsl-email';
+    const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } },
+                    set(v) { try { localStorage.setItem(KEY, v); } catch {} } };
+    const showVsl = (scroll) => {
+      if (VSL_SRC && !frame.querySelector('iframe, video')) {
+        const el = /\.mp4($|\?)/.test(VSL_SRC) ? Object.assign(document.createElement('video'), { controls: true, playsInline: true, preload: 'metadata' })
+                                                : Object.assign(document.createElement('iframe'), { allow: 'autoplay; fullscreen; picture-in-picture', allowFullscreen: true, title: 'How Nortereach works' });
+        el.src = VSL_SRC; frame.replaceChildren(el);
+      }
+      section.hidden = false;
+      if (scroll) section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    if (store.get()) showVsl(false);  // an email given on an earlier visit keeps the video open
+    document.querySelectorAll('[data-vsl-open]').forEach(b => b.addEventListener('click', () => {
+      if (!section.hidden) { showVsl(true); return; }  // already unlocked in this visit: go to the video
+      dlg.showModal(); input.focus();
+    }));
+    dlg.querySelector('[data-vsl-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    input.addEventListener('input', () => { err.hidden = true; input.removeAttribute('aria-invalid'); });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      if (LEAD_ENDPOINT) fetch(LEAD_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams({ email, source: 'vsl' }) }).catch(() => {});
+      store.set(email);
+      dlg.close();
+      showVsl(true);
+    });
+  })();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
