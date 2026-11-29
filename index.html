@@ -175,7 +175,7 @@
   .book__cal { position: relative; }
   #cal-inline { width: 100%; min-height: 100%; }
   #cal-inline > a { display: block; padding: var(--s-6); }
-  .vsl__frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - 300px); margin-inline: auto; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); display: grid; place-items: center; }
+  .vsl__frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - 200px); margin-inline: auto; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); display: grid; place-items: center; }
   .vsl__frame :is(iframe, video) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .vsl__wait { display: grid; justify-items: center; gap: var(--s-5); text-align: center; padding: var(--s-6); }
   .vsl-dialog { width: min(520px, calc(100% - 32px)); padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); }
@@ -247,11 +247,8 @@
 
   <!-- VSL: hidden until the visitor leaves an email in the "Learn how it works" popup. The client's video goes in
        VSL_SRC in the script at the foot of the page (a YouTube, Loom or Vimeo embed link, or an .mp4 file). -->
-  <section class="section ground-inverse" id="vsl" aria-labelledby="vsl-h" hidden>
+  <section class="section ground-inverse" id="vsl" aria-label="How Nortereach works, video" hidden>
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="vsl-h">How Nortereach books 15 lender meetings in 90 days</h2>
-      </div>
       <div class="vsl__frame" id="vsl-frame" data-visual>
         <div class="vsl__wait">
           <p class="t-lead">The walkthrough video is coming soon. Until then, we take you through it live on a call.</p>
@@ -558,7 +555,7 @@
     const sel = [
       'main > section:not(.hero) .section-head > *', '#problem .claims > li', '#fit .card', '#fit .reach > div',
       '#why .why__h', ...(matchMedia('(min-width: 640px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : ['#how .steps4 > li']), '#offer .figs > div', '#offer .offer__foot > *',
-      '#faq .span-5 > *', '#faq .acc__item', '#book .book__cal', '#vsl .vsl__frame',
+      '#faq .span-5 > *', '#faq .acc__item', '#book .book__cal',
       'footer.closing .closing__cta > *', 'footer.closing .closing__links .grid > *'
     ].join(',');
     const els = [...document.querySelectorAll(sel)];
