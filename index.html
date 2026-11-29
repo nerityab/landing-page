@@ -580,7 +580,7 @@
   /* the "Learn how it works" popup and the VSL section it opens */
   (() => {
     const VSL_SRC = '';        // the client's video: a YouTube/Loom/Vimeo embed URL or an .mp4 path
-    const LEAD_ENDPOINT = '';  // the form service that receives the emails (Formspree, a Google Sheet script...)
+    const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbydWsO91YxJTETy5lylb7wmeyDmLh63_lQ33wd484D2Jx7Zhn8oZIcir3-fFRTikBZ0rw/exec';  // the Google Apps Script web app URL (…/exec) that saves each email to the sheet and sends the video
     const dlg = document.getElementById('vsl-dialog');
     const form = document.getElementById('vsl-form');
     const input = document.getElementById('vsl-email');
@@ -611,7 +611,12 @@
       e.preventDefault();
       const email = input.value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
-      if (LEAD_ENDPOINT) fetch(LEAD_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams({ email, source: 'vsl' }) }).catch(() => {});
+      if (LEAD_ENDPOINT) {
+        // a Google Apps Script web app answers without CORS headers: send it as a simple no-cors POST (the script still runs)
+        const google = /script\.google\.com/.test(LEAD_ENDPOINT);
+        fetch(LEAD_ENDPOINT, { method: 'POST', mode: google ? 'no-cors' : 'cors', headers: google ? {} : { Accept: 'application/json' },
+                               body: new URLSearchParams({ email, source: 'vsl' }) }).catch(() => {});
+      }
       store.set(email);
       dlg.close();
       showVsl(true);
