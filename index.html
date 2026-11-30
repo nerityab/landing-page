@@ -527,14 +527,15 @@
     const tiles = [...sec.querySelectorAll('.steps4 > li')];
     const wide = matchMedia('(min-width: 640px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
     const root = document.documentElement;
-    let raf = 0;
+    let raf = 0, done = false;
     const update = () => {
       raf = 0;
       if (!root.classList.contains('pin-on')) return;
       const r = sec.getBoundingClientRect();
       const run = sec.offsetHeight - innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / run));
-      const n = Math.min(tiles.length, Math.floor(p * (tiles.length + 0.6) + 1));  // the first tile shows as the section lands
+      if (p >= 1) done = true;  // once the section has been scrolled through, its tiles stay shown until reload
+      const n = done ? tiles.length : Math.min(tiles.length, Math.floor(p * (tiles.length + 0.6) + 1));  // the first tile shows as the section lands
       tiles.forEach((t, i) => { t.classList.toggle('is-in', i < n); t.classList.toggle('is-current', i === n - 1); });
     };
     const set = () => {
@@ -568,7 +569,8 @@
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       const el = en.target;
       if (en.isIntersecting) { el.classList.add('is-in'); el.classList.remove('sr-above'); }
-      else if (en.boundingClientRect.top > 0) { el.classList.remove('is-in'); }  // left through the bottom: replays on the way down again; what scrolled off the top stays
+      else if (en.boundingClientRect.top > 0) { el.classList.remove('is-in'); }  // left through the bottom before being passed: replays on the way down again
+      else { el.classList.add('is-in'); io.unobserve(el); }  // scrolled past (left through the top): stays shown until the page reloads
     }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     els.forEach(el => io.observe(el));
   })();
